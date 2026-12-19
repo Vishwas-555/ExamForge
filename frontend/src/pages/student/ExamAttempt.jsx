@@ -1,5 +1,6 @@
 import { useEffect, useState,useRef } from "react"
 import { useNavigate, useParams } from "react-router"
+import API_URL from "../../config"
 
 function formatTime(seconds) {
   const minutes = Math.floor(seconds / 60)
@@ -40,7 +41,7 @@ function ExamAttempt() {
 
         const token = localStorage.getItem("token")
         const response = await fetch(
-          `http://localhost:5000/api/v1/attempts/${attemptId}`,
+          `${API_URL}/api/v1/attempts/${attemptId}`,
           {
             headers: {
               Authorization: `Bearer ${token}`
@@ -147,7 +148,7 @@ async function saveAnswer(questionId, answer, isMarkedForReview) {
     }
 
     const response = await fetch(
-      `http://localhost:5000/api/v1/attempts/${attemptId}/answers/${questionId}`,
+      `${API_URL}/api/v1/attempts/${attemptId}/answers/${questionId}`,
       {
         method: "PUT",
         headers: {
@@ -203,7 +204,7 @@ async function handleSubmitAttempt() {
     const token = localStorage.getItem("token")
 
     const response = await fetch(
-      `http://localhost:5000/api/v1/attempts/${attemptId}/submit`,
+      `${API_URL}/api/v1/attempts/${attemptId}/submit`,
       {
         method: "POST",
         headers: {

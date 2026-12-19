@@ -1,6 +1,7 @@
 import { useState } from "react"
 import { useNavigate } from "react-router"
 import { GoogleLogin } from "@react-oauth/google"
+import API_URL from "../../config"
 
 function Login() {
   const navigate = useNavigate()
@@ -27,7 +28,7 @@ function Login() {
   setError("")
 
   try {
-    const response = await fetch("http://localhost:5000/api/v1/auth/google", {
+    const response = await fetch(`${API_URL}/api/v1/auth/google`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json"
@@ -67,7 +68,7 @@ function Login() {
     setError("")
 
     try {
-      const response = await fetch("http://localhost:5000/api/v1/auth/login", {
+      const response = await fetch(`${API_URL}/api/v1/auth/login`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json"

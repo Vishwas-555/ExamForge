@@ -1,5 +1,6 @@
 import { useState,useEffect } from "react"
 import { useNavigate } from "react-router"
+import API_URL from "../../config"
 
 function AdminDashboard(){
     const navigate=useNavigate()
@@ -105,7 +106,7 @@ function AdminDashboard(){
 
             const token=localStorage.getItem("token")
 
-            const response=await fetch("http://localhost:5000/api/v1/users",{
+            const response=await fetch(`${API_URL}/api/v1/users`,{
                 headers:{
                     Authorization:`Bearer ${token}`
                 }
@@ -142,7 +143,7 @@ function AdminDashboard(){
             const token=localStorage.getItem("token")
 
             const response=await fetch(
-                `http://localhost:5000/api/v1/users/${userId}/status`,
+                `${API_URL}/api/v1/users/${userId}/status`,
                 {
                     method:"PATCH",
                     headers:{
@@ -188,7 +189,7 @@ function AdminDashboard(){
             const token=localStorage.getItem("token")
 
             const response=await fetch(
-                `http://localhost:5000/api/v1/users/${userId}/role`,
+                `${API_URL}/api/v1/users/${userId}/role`,
                 {
                     method:"PATCH",
                     headers:{
@@ -232,7 +233,7 @@ const fetchSubjects=async()=>{
 
         const token=localStorage.getItem("token")
 
-        const response=await fetch("http://localhost:5000/api/v1/subjects",{
+        const response=await fetch(`${API_URL}/api/v1/subjects`,{
             headers:{
                 Authorization:`Bearer ${token}`
             }
@@ -271,8 +272,8 @@ const handleSubjectSubmit=async(e)=>{
         const token=localStorage.getItem("token")
 
         const url=editingSubjectId
-            ? `http://localhost:5000/api/v1/subjects/${editingSubjectId}`
-            : "http://localhost:5000/api/v1/subjects"
+            ? `${API_URL}/api/v1/subjects/${editingSubjectId}`
+            : `${API_URL}/api/v1/subjects`
 
         const response=await fetch(url,{
             method:editingSubjectId ? "PATCH" : "POST",
@@ -352,7 +353,7 @@ const handleToggleSubjectStatus=async(subjectId,currentStatus)=>{
         const token=localStorage.getItem("token")
 
         const response=await fetch(
-            `http://localhost:5000/api/v1/subjects/${subjectId}/status`,
+            `${API_URL}/api/v1/subjects/${subjectId}/status`,
             {
                 method:"PATCH",
                 headers:{
@@ -423,7 +424,7 @@ const fetchQuestions=async()=>{
         })
 
         const response=await fetch(
-            `http://localhost:5000/api/v1/questions?${params.toString()}`,
+            `${API_URL}/api/v1/questions?${params.toString()}`,
             {
                 headers:{
                     Authorization:`Bearer ${token}`
@@ -472,7 +473,7 @@ const handleDeleteQuestion=async(questionId)=>{
         const token=localStorage.getItem("token")
 
         const response=await fetch(
-            `http://localhost:5000/api/v1/questions/${questionId}`,
+            `${API_URL}/api/v1/questions/${questionId}`,
             {
                 method:"DELETE",
                 headers:{
@@ -506,7 +507,7 @@ const fetchExams=async()=>{
 
         const token=localStorage.getItem("token")
 
-        const response=await fetch("http://localhost:5000/api/v1/exams",{
+        const response=await fetch(`${API_URL}/api/v1/exams`,{
             headers:{
                 Authorization:`Bearer ${token}`
             }
@@ -536,7 +537,7 @@ const fetchExamQuestions=async(subjectId)=>{
         const token=localStorage.getItem("token")
 
         const response=await fetch(
-            `http://localhost:5000/api/v1/questions?subject=${subjectId}`,
+            `${API_URL}/api/v1/questions?subject=${subjectId}`,
             {
                 headers:{
                     Authorization:`Bearer ${token}`
@@ -579,7 +580,7 @@ const handlePublishExam=async(examId)=>{
         const token=localStorage.getItem("token")
 
         const response=await fetch(
-            `http://localhost:5000/api/v1/exams/${examId}/publish`,
+            `${API_URL}/api/v1/exams/${examId}/publish`,
             {
                 method:"PATCH",
                 headers:{
@@ -615,7 +616,7 @@ const handleDeactivateExam=async(examId)=>{
         const token=localStorage.getItem("token")
 
         const response=await fetch(
-            `http://localhost:5000/api/v1/exams/${examId}`,
+            `${API_URL}/api/v1/exams/${examId}`,
             {
                 method:"DELETE",
                 headers:{
@@ -660,7 +661,7 @@ const fetchExamResults=async(examId)=>{
         const token=localStorage.getItem("token")
 
         const response=await fetch(
-            `http://localhost:5000/api/v1/results/exam/${examId}`,
+            `${API_URL}/api/v1/results/exam/${examId}`,
             {
                 headers:{
                     Authorization:`Bearer ${token}`
@@ -699,7 +700,7 @@ const handlePublishResult=async(resultId)=>{
         const token=localStorage.getItem("token")
 
         const response=await fetch(
-            `http://localhost:5000/api/v1/results/${resultId}/publish`,
+            `${API_URL}/api/v1/results/${resultId}/publish`,
             {
                 method:"POST",
                 headers:{
@@ -744,7 +745,7 @@ const fetchProfile=async()=>{
         const token=localStorage.getItem("token")
 
         const response=await fetch(
-            "http://localhost:5000/api/v1/users/me",
+            `${API_URL}/api/v1/users/me`,
             {
                 headers:{
                     Authorization:`Bearer ${token}`
@@ -784,7 +785,7 @@ const handleProfileUpdate=async(e)=>{
         const token=localStorage.getItem("token")
 
         const response=await fetch(
-            "http://localhost:5000/api/v1/users/me",
+            `${API_URL}/api/v1/users/me`,
             {
                 method:"PATCH",
                 headers:{

@@ -1,5 +1,6 @@
 import { useState,useEffect } from "react"
 import { useNavigate } from "react-router"
+import API_URL from "../../config"
 
 function InstructorDashboard() {
     const navigate = useNavigate()
@@ -74,7 +75,7 @@ function InstructorDashboard() {
   }
   async function fetchSubjects() {
   try {
-    const response = await fetch("http://localhost:5000/api/v1/subjects",{
+    const response = await fetch(`${API_URL}/api/v1/subjects`,{
       headers:{
         Authorization:`Bearer ${localStorage.getItem("token")}`
       }
@@ -94,7 +95,7 @@ function InstructorDashboard() {
 
 async function fetchQuestions() {
   try {
-    const response = await fetch("http://localhost:5000/api/v1/questions",{
+    const response = await fetch(`${API_URL}/api/v1/questions`,{
       headers:{
         Authorization:`Bearer ${localStorage.getItem("token")}`
       }
@@ -169,8 +170,8 @@ async function handleSaveQuestion(e) {
 
   try {
     const url = editingQuestionId
-      ? `http://localhost:5000/api/v1/questions/${editingQuestionId}`
-      : "http://localhost:5000/api/v1/questions"
+      ? `${API_URL}/api/v1/questions/${editingQuestionId}`
+      : `${API_URL}/api/v1/questions`
 
     const response = await fetch(url,{
       method:editingQuestionId ? "PATCH" : "POST",
@@ -219,7 +220,7 @@ async function handleDeleteQuestion(questionId) {
   }
 
   try {
-    const response = await fetch(`http://localhost:5000/api/v1/questions/${questionId}`,{
+    const response = await fetch(`${API_URL}/api/v1/questions/${questionId}`,{
       method:"DELETE",
       headers:{
         Authorization:`Bearer ${localStorage.getItem("token")}`
@@ -241,7 +242,7 @@ async function handleDeleteQuestion(questionId) {
 
   async function fetchExams() {
   try {
-    const response = await fetch("http://localhost:5000/api/v1/exams",{
+    const response = await fetch(`${API_URL}/api/v1/exams`,{
       headers:{
         Authorization:`Bearer ${localStorage.getItem("token")}`
       }
@@ -322,8 +323,8 @@ async function handleSaveExam(e) {
 
   try {
     const url = editingExamId
-      ? `http://localhost:5000/api/v1/exams/${editingExamId}`
-      : "http://localhost:5000/api/v1/exams"
+      ? `${API_URL}/api/v1/exams/${editingExamId}`
+      : `${API_URL}/api/v1/exams`
 
     const response = await fetch(url,{
       method:editingExamId ? "PATCH" : "POST",
@@ -378,7 +379,7 @@ async function handleDeleteExam(examId) {
   }
 
   try {
-    const response = await fetch(`http://localhost:5000/api/v1/exams/${examId}`,{
+    const response = await fetch(`${API_URL}/api/v1/exams/${examId}`,{
       method:"DELETE",
       headers:{
         Authorization:`Bearer ${localStorage.getItem("token")}`
@@ -400,7 +401,7 @@ async function handleDeleteExam(examId) {
 
 async function handlePublishExam(examId) {
   try {
-    const response = await fetch(`http://localhost:5000/api/v1/exams/${examId}/publish`,{
+    const response = await fetch(`${API_URL}/api/v1/exams/${examId}/publish`,{
       method:"PATCH",
       headers:{
         Authorization:`Bearer ${localStorage.getItem("token")}`
@@ -422,7 +423,7 @@ async function handlePublishExam(examId) {
 
 async function fetchSubmittedAttempts() {
   try {
-    const response = await fetch("http://localhost:5000/api/v1/attempts/instructor/submitted",{
+    const response = await fetch(`${API_URL}/api/v1/attempts/instructor/submitted`,{
       headers:{
         Authorization:`Bearer ${localStorage.getItem("token")}`
       }
@@ -445,7 +446,7 @@ async function fetchSubmittedAttempts() {
 
 async function handleEvaluateObjective(attemptId) {
   try {
-    const response = await fetch(`http://localhost:5000/api/v1/attempts/${attemptId}/evaluate`,{
+    const response = await fetch(`${API_URL}/api/v1/attempts/${attemptId}/evaluate`,{
       method:"POST",
       headers:{
         Authorization:`Bearer ${localStorage.getItem("token")}`
@@ -475,7 +476,7 @@ async function handleEvaluateDescriptive(attemptId,questionId) {
   }
 
   try {
-    const response = await fetch(`http://localhost:5000/api/v1/attempts/${attemptId}/answers/${questionId}/evaluate`,{
+    const response = await fetch(`${API_URL}/api/v1/attempts/${attemptId}/answers/${questionId}/evaluate`,{
       method:"PATCH",
       headers:{
         "Content-Type":"application/json",
@@ -514,7 +515,7 @@ async function fetchExamResults(examId) {
   setMessage("")
 
   try {
-    const response = await fetch(`http://localhost:5000/api/v1/results/exam/${examId}`,{
+    const response = await fetch(`${API_URL}/api/v1/results/exam/${examId}`,{
       headers:{
         Authorization:`Bearer ${localStorage.getItem("token")}`
       }
@@ -540,7 +541,7 @@ async function handlePublishResult(resultId) {
   setPublishingResultId(resultId)
 
   try {
-    const response = await fetch(`http://localhost:5000/api/v1/results/${resultId}/publish`,{
+    const response = await fetch(`${API_URL}/api/v1/results/${resultId}/publish`,{
       method:"POST",
       headers:{
         Authorization:`Bearer ${localStorage.getItem("token")}`
@@ -567,7 +568,7 @@ useEffect(() => {
 
 async function fetchProfile() {
   try {
-    const response = await fetch("http://localhost:5000/api/v1/users/me",{
+    const response = await fetch(`${API_URL}/api/v1/users/me`,{
       headers:{
         Authorization:`Bearer ${localStorage.getItem("token")}`
       }
@@ -599,7 +600,7 @@ async function handleUpdateProfile(e) {
   setIsSavingProfile(true)
 
   try {
-    const response = await fetch("http://localhost:5000/api/v1/users/me",{
+    const response = await fetch(`${API_URL}/api/v1/users/me`,{
       method:"PATCH",
       headers:{
         "Content-Type":"application/json",

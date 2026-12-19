@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react"
 import { useNavigate } from "react-router"
+import API_URL from "../../config"
 
   function formatExamDate(date) {
       if (!date) {
@@ -49,7 +50,7 @@ function StudentDashboard() {
       const token = localStorage.getItem("token")
 
       const response = await fetch(
-        "http://localhost:5000/api/v1/results/my",
+        `${API_URL}/api/v1/results/my`,
         {
           headers: {
             Authorization: `Bearer ${token}`
@@ -84,7 +85,7 @@ function StudentDashboard() {
         const token = localStorage.getItem("token")
 
         const response = await fetch(
-          "http://localhost:5000/api/v1/attempts/my",
+          `${API_URL}/api/v1/attempts/my`,
           {
             headers: {
               Authorization: `Bearer ${token}`
@@ -127,7 +128,7 @@ function StudentDashboard() {
 
         const queryString = queryParams.toString()
         const response = await fetch(
-          `http://localhost:5000/api/v1/exams/available${queryString ? `?${queryString}` : ""}`,
+          `${API_URL}/api/v1/exams/available${queryString ? `?${queryString}` : ""}`,
           {
             headers: {
               Authorization: `Bearer ${token}`
@@ -154,7 +155,7 @@ function StudentDashboard() {
         try {
           const token = localStorage.getItem("token")
           const response = await fetch(
-            "http://localhost:5000/api/v1/subjects",
+            `${API_URL}/api/v1/subjects`,
             {
               headers: {
                 Authorization: `Bearer ${token}`
@@ -191,7 +192,7 @@ function StudentDashboard() {
         return
       }
       try {
-        const response = await fetch("http://localhost:5000/api/v1/users/me", {
+        const response = await fetch(`${API_URL}/api/v1/users/me`, {
           headers: {
             Authorization: `Bearer ${token}`
           }
@@ -229,7 +230,7 @@ function StudentDashboard() {
           const token = localStorage.getItem("token")
 
           const response = await fetch(
-            `http://localhost:5000/api/v1/exams/${examId}/attempts`,
+            `${API_URL}/api/v1/exams/${examId}/attempts`,
             {
               method: "POST",
               headers: {
@@ -263,7 +264,7 @@ function StudentDashboard() {
     const token = localStorage.getItem("token")
 
     const response = await fetch(
-      "http://localhost:5000/api/v1/users/me",
+      `${API_URL}/api/v1/users/me`,
       {
         method: "PATCH",
         headers: {
